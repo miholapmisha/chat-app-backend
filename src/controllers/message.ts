@@ -6,6 +6,7 @@ import mongoose from 'mongoose';
 export const createMessage = async (req: Request, res: Response) => {
     try {
         const { _id, ...messagePayload } = req.body;
+        console.log("Message payload: ", messagePayload);
         const messageData = {
             ...messagePayload,
             roomId: mongoose.Types.ObjectId.createFromHexString(req.body.roomId),
